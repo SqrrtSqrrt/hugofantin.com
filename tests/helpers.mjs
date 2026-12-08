@@ -21,3 +21,28 @@ export function distFiles(dir = DIST) {
     return statSync(p).isDirectory() ? distFiles(p) : [p];
   });
 }
+
+import { cpSync, mkdtempSync, symlinkSync, writeFileSync, mkdirSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname } from 'node:path';
+import { spawnSync } from 'node:child_process';
+
+const ROOT = new URL('../', import.meta.url).pathname;
+
+/**
+ * Copies the site to a temp folder, adds `files` ({ relPath: content }),
+ * runs `astro build` there and returns { status, output, dist }.
+ */
+export function buildWith(files) {
+  const dir = mkdtempSync(join(tmpdir(), 'site-'));
+  for (const name of ['src', 'public', 'astro.config.mjs', 'package.json', 'tsconfig.json']) {
+    cpSync(join(ROOT, name), join(dir, name), { recursive: true });
+  }
+  symlinkSync(join(ROOT, 'node_modules'), join(dir, 'node_modules'));
+  for (const [rel, content] of Object.entries(files)) {
+    mkdirSync(dirname(join(dir, rel)), { recursive: true });
+    writeFileSync(join(dir, rel), content);
+  }
+  const run = spawnSync('npx', ['astro', 'build'], { cwd: dir, encoding: 'utf8' });
+  return { status: run.status, output: run.stdout + run.stderr, dist: join(dir, 'dist') };
+}
