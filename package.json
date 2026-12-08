@@ -13,5 +13,8 @@
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",
     "astro": "^7.4.14"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.2"
   }
 }
