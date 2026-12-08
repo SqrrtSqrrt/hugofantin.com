@@ -38,6 +38,8 @@ test('strict content security policy on every page', () => {
       assert.ok(m[1].includes(d), `${f}: ${d}`);
     }
     assert.ok(!m[1].includes('unsafe-inline'), f);
+    // Would break CSS over plain HTTP before the HTTPS certificate exists; Enforce HTTPS does the upgrade.
+    assert.ok(!m[1].includes('upgrade-insecure-requests'), f);
   }
 });
 
