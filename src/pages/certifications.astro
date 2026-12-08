@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import CertCard from '../components/CertCard.astro';
+import { SITE } from '../lib/site';
+import { getCertificationGroups } from '../lib/content';
+
+const groups = await getCertificationGroups();
+---
+<Base
+  title={`Certifications · ${SITE.name}`}
+  description="Certifications earned, in progress and planned by Hugo Fantin."
+  path="/certifications/"
+>
+  <h1>Certifications</h1>
+  <p class="lead">What I've earned, what I'm working on, and what's next on my list.</p>
+  {groups.map((g) => (
+    <section aria-labelledby={`group-${g.status}`}>
+      <h2 id={`group-${g.status}`}>{g.label}</h2>
+      <div class="grid certs">
+        {g.items.map((c) => <CertCard cert={c} />)}
+      </div>
+    </section>
+  ))}
+</Base>
