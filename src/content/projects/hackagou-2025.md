@@ -1,6 +1,6 @@
 ---
 title: HacKagou 2025
-summary: New Caledonia's cyber security competition. Three hours of crypto, OSINT, forensics and reverse engineering with team error402, finishing 21st of 78.
+summary: New Caledonia's cyber security competition. Three hours of crypto, OSINT, forensics and reverse engineering with team error402, finishing 21st of 78 teams (62 on site, the rest online).
 tags: [CTF, Cryptography, OSINT, Forensics, Reverse engineering]
 featured: true
 order: 2
@@ -17,4 +17,4 @@ This year's scenario was a rogue AI threatening humanity. Our team, error402, ha
 
 We finished 21st of 78 teams on the official scoreboard (62 on site, the rest online), with 1,831 points.
 
-It was my first on-site CTF, and it showed me how much of security work is about method: reading carefully, testing one idea after another and splitting the work across the team when the clock is running. That experience is a big part of why I chose to do a Master of Cybersecurity afterwards.
+It was my first on-site CTF, and it showed me how much of security work is about method: reading carefully, testing one idea after another and splitting the work across the team when the clock is running. That experience is a big part of why I chose to do a Master of Cyber Security afterwards.

@@ -33,4 +33,4 @@ The core of the project is a written threat model. Comparing GPS with the networ
 
 ## Outcome
 
-The simulator runs 18 attack scenarios and a noisy honest fleet to count false alarms, and the four demo scenarios (normal trip, spoofing, jamming, known outage) behave as expected. Our Telstra sandbox keys were never provisioned during the event, so the demo runs on mocks that follow the published API contracts. Moving to the real APIs is a configuration change.
+The simulator runs 18 attack scenarios and a noisy honest fleet to count false alarms, and the four demo scenarios (normal trip, spoofing, jamming, known outage) behave as expected. Our Telstra sandbox keys were never provisioned during the event, so the demo runs on mocks that follow the published API contracts. Moving to the real APIs should only need a configuration change.
