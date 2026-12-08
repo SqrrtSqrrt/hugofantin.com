@@ -1,0 +1,14 @@
+---
+import type { Project } from '../lib/content';
+interface Props { projects: Project[] }
+const { projects } = Astro.props;
+---
+<ul class="project-list">
+  {projects.map((p) => (
+    <li>
+      <h3>{p.data.repo ? <a href={p.data.repo}>{p.data.title}</a> : p.data.title}</h3>
+      <p>{p.data.summary}</p>
+      <p class="tags-inline">{p.data.tags.join(' · ')}</p>
+    </li>
+  ))}
+</ul>

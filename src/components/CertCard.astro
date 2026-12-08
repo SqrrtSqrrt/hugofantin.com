@@ -1,0 +1,14 @@
+---
+import { type Cert, statusLabel, formatMonth } from '../lib/content';
+interface Props { cert: Cert }
+const { cert } = Astro.props;
+const d = cert.data;
+---
+<article class="card cert-card">
+  <h3>{d.name}</h3>
+  <p class="issuer">{d.issuer}</p>
+  <p class={`status status-${d.status}`}>{statusLabel(d.status)}</p>
+  {d.status === 'in-progress' && d.date && <p class="meta">Target: {formatMonth(d.date)}</p>}
+  {d.status === 'earned' && d.date && <p class="meta">Earned {formatMonth(d.date)}</p>}
+  {d.status === 'earned' && d.verifyUrl && <p class="meta"><a href={d.verifyUrl}>Verify<span class="visually-hidden">: {d.name}</span></a></p>}
+</article>

@@ -1,0 +1,17 @@
+---
+import { Image } from 'astro:assets';
+import type { Project } from '../lib/content';
+interface Props { project: Project }
+const { project } = Astro.props;
+const d = project.data;
+---
+<article class="card project-card">
+  {d.image && <Image src={d.image} alt={d.imageAlt ?? ''} widths={[400, 800]} sizes="(max-width: 640px) 100vw, 50vw" />}
+  <h3>{d.title}</h3>
+  <p>{d.summary}</p>
+  <ul class="tags">{d.tags.map((t) => <li>{t}</li>)}</ul>
+  <p class="card-links">
+    <a href={`/projects/${project.id}/`}>Case study<span class="visually-hidden">: {d.title}</span></a>
+    {d.repo && <a href={d.repo}>Code<span class="visually-hidden">: {d.title}</span></a>}
+  </p>
+</article>

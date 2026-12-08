@@ -1,0 +1,22 @@
+---
+import { SITE, hasResume } from '../lib/site';
+interface Props { path: string }
+const { path } = Astro.props;
+const items = [
+  { href: '/#projects', label: 'Projects' },
+  { href: '/certifications/', label: 'Certifications' },
+  { href: '/#about', label: 'About' },
+  ...(hasResume ? [{ href: '/resume.pdf', label: 'Resume' }] : []),
+  { href: '/#contact', label: 'Contact' },
+];
+---
+<header class="site-header">
+  <a class="brand" href="/">{SITE.name}</a>
+  <nav aria-label="Main">
+    <ul>
+      {items.map((i) => (
+        <li><a href={i.href} aria-current={i.href === path ? 'page' : undefined}>{i.label}</a></li>
+      ))}
+    </ul>
+  </nav>
+</header>

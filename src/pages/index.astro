@@ -1,6 +1,57 @@
 ---
 import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import ProjectList from '../components/ProjectList.astro';
+import CertCard from '../components/CertCard.astro';
+import { SITE } from '../lib/site';
+import { getPublishedProjects, getCertificationGroups } from '../lib/content';
+
+const projects = await getPublishedProjects();
+const featured = projects.filter((p) => p.data.featured);
+const others = projects.filter((p) => !p.data.featured);
+const certs = (await getCertificationGroups()).flatMap((g) => g.items);
 ---
-<Base title="Hugo Fantin" description="Cyber security portfolio of Hugo Fantin." path="/">
-  <h1>Hugo Fantin</h1>
+<Base title={`${SITE.name} · Cyber security`} description={SITE.description} path="/">
+  <Hero />
+
+  <section id="projects" aria-labelledby="projects-title">
+    <h2 id="projects-title">Featured projects</h2>
+    <div class="grid featured">
+      {featured.map((p) => <ProjectCard project={p} />)}
+    </div>
+    {others.length > 0 && (
+      <>
+        <h2>Other projects</h2>
+        <ProjectList projects={others} />
+      </>
+    )}
+  </section>
+
+  <section id="certifications" aria-labelledby="certs-title">
+    <h2 id="certs-title">Certifications</h2>
+    <div class="grid certs">
+      {certs.map((c) => <CertCard cert={c} />)}
+    </div>
+    <p><a href="/certifications/">All certifications</a></p>
+  </section>
+
+  <section id="about" aria-labelledby="about-title">
+    <h2 id="about-title">About</h2>
+    <p>
+      I'm doing a Master of Cyber Security at Griffith University, after a Bachelor's degree in
+      computer science at the University of New Caledonia. I'm most interested in the defensive
+      side: monitoring, detection and incident response.
+    </p>
+    <p>
+      I like projects where security comes from understanding how a system really behaves, like
+      CargoSentinel, where the network's view of a device is used to catch a tracker that lies.
+      I finish my master in July 2028 and I'm looking for a graduate role in Brisbane or the Gold Coast.
+    </p>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-title">
+    <h2 id="contact-title">Contact</h2>
+    <p>The best way to reach me is by email at <a href={`mailto:${SITE.email}`}>{SITE.email}</a>, or on <a href={SITE.linkedin}>LinkedIn</a>.</p>
+  </section>
 </Base>

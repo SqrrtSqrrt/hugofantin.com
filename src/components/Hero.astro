@@ -1,0 +1,14 @@
+---
+import { SITE, hasResume } from '../lib/site';
+---
+<section class="hero">
+  <h1>{SITE.name}</h1>
+  <p class="tagline">{SITE.tagline}</p>
+  <p class="subline">{SITE.subline}</p>
+  <ul class="actions">
+    {hasResume && <li><a class="button primary" href="/resume.pdf">Resume (PDF)</a></li>}
+    <li><a class="button" href={SITE.github}>GitHub</a></li>
+    <li><a class="button" href={SITE.linkedin}>LinkedIn</a></li>
+    <li><a class="button" href={`mailto:${SITE.email}`}>Email</a></li>
+  </ul>
+</section>
