@@ -1,6 +1,6 @@
 ---
 title: CargoSentinel
-summary: Detects GPS spoofing and tracker jamming on trucks by checking what the tracker reports against what the Telstra network sees.
+summary: Top 5 finalist at Telstra IoT Fest 2026. Detects GPS spoofing and tracker jamming on trucks by checking what the tracker reports against what the Telstra network sees.
 tags: [Python, FastAPI, Threat modelling, IoT, Detection engineering]
 featured: true
 order: 1
@@ -11,6 +11,10 @@ links:
   - label: Telstra IoT Fest 2026
     url: https://telstra.brightidea.com/TIF2026
 ---
+
+## My part
+
+CargoSentinel was a two-person project, and we split the work about evenly. I came up with the idea and started the project. I was also the only one of us who could travel to the final in Melbourne: I pitched it in the preliminary round, and once we were selected among the top 5 finalists, I pitched it again in front of the judges and all the other participants.
 
 ## The problem
 

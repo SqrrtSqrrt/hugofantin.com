@@ -29,3 +29,21 @@ test('og image is set', () => {
     assert.ok(h.includes('<meta property="og:image" content="https://hugofantin.com/og.png"'), f);
   }
 });
+
+test('strict content security policy on every page', () => {
+  for (const [f, h] of pages()) {
+    const m = h.match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)"/);
+    assert.ok(m, f);
+    for (const d of ["default-src 'self'", "script-src 'none'", "object-src 'none'", "base-uri 'none'", "form-action 'none'"]) {
+      assert.ok(m[1].includes(d), `${f}: ${d}`);
+    }
+    assert.ok(!m[1].includes('unsafe-inline'), f);
+  }
+});
+
+test('no inline scripts or styles', () => {
+  for (const [f, h] of pages()) {
+    assert.doesNotMatch(h, /<script(?![^>]*\bsrc=)[^>]*>/, f);
+    assert.doesNotMatch(h, /<style[\s>]|\sstyle="/, f);
+  }
+});
