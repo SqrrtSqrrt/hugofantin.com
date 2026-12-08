@@ -5,6 +5,7 @@ import ProjectCard from '../components/ProjectCard.astro';
 import ProjectList from '../components/ProjectList.astro';
 import CertCard from '../components/CertCard.astro';
 import { SITE } from '../lib/site';
+import { homeJsonLd } from '../lib/structured-data';
 import { getPublishedProjects, getCertificationGroups } from '../lib/content';
 
 const projects = await getPublishedProjects();
@@ -12,7 +13,7 @@ const featured = projects.filter((p) => p.data.featured);
 const others = projects.filter((p) => !p.data.featured);
 const certs = (await getCertificationGroups()).flatMap((g) => g.items);
 ---
-<Base title={`${SITE.name} · Cyber security`} description={SITE.description} path="/">
+<Base title={`${SITE.name} · Cyber security`} description={SITE.description} path="/" jsonLd={homeJsonLd}>
   <Hero />
 
   <section id="projects" aria-labelledby="projects-title">

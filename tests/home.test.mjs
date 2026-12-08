@@ -41,3 +41,17 @@ test('certifications preview links to the full page', () => {
   assert.ok(h.includes('href="/certifications/"'));
   assert.ok(h.includes('Planned'));
 });
+
+test('structured data describes Hugo as a Person', () => {
+  const m = html().match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  assert.ok(m, 'no JSON-LD block');
+  const data = JSON.parse(m[1]);
+  const person = data['@graph'].find((n) => n['@type'] === 'Person');
+  assert.equal(person.name, 'Hugo Fantin');
+  assert.equal(person.url, 'https://hugofantin.com/');
+  assert.equal(person.email, 'mailto:contact@hugofantin.com');
+  assert.ok(person.sameAs.includes('https://www.linkedin.com/in/hugo-fantin-5a11ba374'));
+  assert.ok(person.sameAs.includes('https://github.com/SqrrtSqrrt'));
+  assert.equal(person.affiliation.name, 'Griffith University');
+  assert.ok(data['@graph'].some((n) => n['@type'] === 'WebSite'));
+});

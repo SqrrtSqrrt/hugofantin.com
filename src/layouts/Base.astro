@@ -6,8 +6,9 @@ interface Props {
   title: string;
   description: string;
   path: string;
+  jsonLd?: object;
 }
-const { title, description, path } = Astro.props;
+const { title, description, path, jsonLd } = Astro.props;
 const canonical = new URL(path, 'https://hugofantin.com').href;
 ---
 <!doctype html>
@@ -30,6 +31,7 @@ const canonical = new URL(path, 'https://hugofantin.com').href;
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="theme-color" content="#0f1419" />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />}
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>

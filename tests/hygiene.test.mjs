@@ -45,7 +45,10 @@ test('strict content security policy on every page', () => {
 
 test('no inline scripts or styles', () => {
   for (const [f, h] of pages()) {
-    assert.doesNotMatch(h, /<script(?![^>]*\bsrc=)[^>]*>/, f);
+    // Only JSON-LD data blocks are allowed: browsers never execute them.
+    for (const tag of h.match(/<script[^>]*>/g) ?? []) {
+      assert.equal(tag, '<script type="application/ld+json">', `${f}: ${tag}`);
+    }
     assert.doesNotMatch(h, /<style[\s>]|\sstyle="/, f);
   }
 });
