@@ -1,0 +1,42 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../lib/site';
+import { getPublishedProjects, type Project } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const projects = await getPublishedProjects();
+  return projects
+    .filter((p) => p.data.featured)
+    .map((p) => ({ params: { slug: p.id }, props: { project: p } }));
+}
+
+interface Props { project: Project }
+const { project } = Astro.props;
+const d = project.data;
+const { Content } = await render(project);
+---
+<Base title={`${d.title} · ${SITE.name}`} description={d.summary} path={`/projects/${project.id}/`}>
+  <article class="case-study">
+    <p class="back"><a href="/#projects">← All projects</a></p>
+    <h1>{d.title}</h1>
+    <p class="lead">{d.summary}</p>
+    <ul class="tags">{d.tags.map((t) => <li>{t}</li>)}</ul>
+    {d.image && (
+      <figure>
+        <Image src={d.image} alt={d.imageAlt ?? ''} widths={[800, 1600]} sizes="(max-width: 900px) 100vw, 900px" />
+        {d.imageCredit && <figcaption>Photo: {d.imageCredit}</figcaption>}
+      </figure>
+    )}
+    <div class="prose">
+      <Content />
+    </div>
+    {(d.repo || d.links) && (
+      <ul class="case-links">
+        {d.repo && <li><a class="button" href={d.repo}>Source code</a></li>}
+        {d.links?.map((l) => <li><a class="button" href={l.url}>{l.label}</a></li>)}
+      </ul>
+    )}
+  </article>
+</Base>
