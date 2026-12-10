@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import ResumeDoc from '../components/ResumeDoc.astro';
+import { SITE } from '../lib/site';
+---
+<Base title={`Resume · ${SITE.name}`} description={`Resume of ${SITE.name}: ${SITE.tagline}.`} path="/resume/">
+  <div class="resume-actions">
+    <a class="button primary" href="/resume.pdf" download="Resume_Hugo_FANTIN.pdf">Download PDF</a>
+  </div>
+  <ResumeDoc />
+</Base>

@@ -2,19 +2,16 @@
 // Needs a browser: `npx playwright install chromium` once, or CHROMIUM_PATH=/path/to/chrome.
 // Opens every page at 360px wide and fails if anything overflows horizontally.
 import { chromium } from 'playwright';
-import { spawn } from 'node:child_process';
+import { serveDist } from '../scripts/serve-dist.mjs';
 import { mkdirSync } from 'node:fs';
 
-const PAGES = ['/', '/certifications/', '/projects/cargosentinel/', '/projects/hackagou-2025/'];
-const BASE = 'http://localhost:4321';
+const PAGES = ['/', '/resume/', '/certifications/', '/projects/cargosentinel/', '/projects/hackagou-2025/'];
 const SHOTS = process.env.SHOTS_DIR ?? 'screenshots';
 
-const server = spawn('npx', ['astro', 'preview', '--port', '4321'], { stdio: 'ignore' });
+const server = await serveDist();
+const BASE = server.url;
 let failed = false;
 try {
-  for (let i = 0; i < 50; i++) {
-    try { await fetch(BASE); break; } catch { await new Promise((r) => setTimeout(r, 200)); }
-  }
   mkdirSync(SHOTS, { recursive: true });
   const browser = await chromium.launch(
     process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {},
@@ -34,6 +31,6 @@ try {
   }
   await browser.close();
 } finally {
-  server.kill();
+  server.close();
 }
 process.exit(failed ? 1 : 0);

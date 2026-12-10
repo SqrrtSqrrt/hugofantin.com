@@ -20,4 +20,16 @@ Each certification is a file in `src/content/certifications/`. `status` is `plan
 
 ## Resume
 
-Drop `resume.pdf` into `public/`. The Resume button appears on the next build.
+The resume lives in `src/data/resume.ts`. It is shown as a page at `/resume/`, and `public/resume.pdf` is printed from that same page, so the two never drift apart. After editing the data:
+
+```bash
+npm run resume:pdf    # rebuilds the site and writes public/resume.pdf
+```
+
+For a private copy with a phone number (for applications, never committed):
+
+```bash
+PHONE="04xx xxx xxx" OUT=~/Resume_Hugo_FANTIN.pdf npm run resume:pdf
+```
+
+The tests check that the published PDF is one page and holds no phone number, street address or personal email.

@@ -34,9 +34,9 @@ test('contact links', () => {
   assert.ok(h.includes('https://github.com/SqrrtSqrrt'));
 });
 
-test('resume button links to the PDF', () => {
+test('resume button links to the resume page, and the PDF is published', () => {
   assert.ok(existsSync('public/resume.pdf'), 'public/resume.pdf is missing');
-  assert.ok(html().includes('href="/resume.pdf"'));
+  assert.ok(html().includes('href="/resume/"'));
   assert.ok(distExists('resume.pdf'));
 });
 

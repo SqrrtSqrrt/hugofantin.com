@@ -1,0 +1,64 @@
+---
+import { resume, type ResumeEntry } from '../data/resume';
+import { SITE } from '../lib/site';
+/** Optional phone number, only for the private PDF. Never set on the public site. */
+interface Props { phone?: string }
+const { phone } = Astro.props;
+const sections: [string, ResumeEntry[]][] = [
+  ['Projects & competitions', resume.projects],
+  ['Experience', resume.experience],
+  ['Education', resume.education],
+];
+const short = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '');
+---
+<article class="resume">
+  <header class="resume-head">
+    <h1>{SITE.name}</h1>
+    <p class="resume-role">{resume.role}</p>
+    <p class="resume-contact">
+      <span>{resume.location}</span>
+      {phone && <span>{phone}</span>}
+      <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+      <a href="https://hugofantin.com/">hugofantin.com</a>
+      <a href={SITE.linkedin}>{short(SITE.linkedin)}</a>
+      <a href={SITE.github}>{short(SITE.github)}</a>
+    </p>
+  </header>
+
+  <section>
+    <h2>Profile</h2>
+    <p>{resume.profile}</p>
+  </section>
+
+  {sections.map(([name, entries]) => (
+    <section>
+      <h2>{name}</h2>
+      {entries.map((e) => (
+        <div class="resume-item">
+          <div class="resume-line">
+            <p>
+              <strong>{e.title}</strong>
+              {e.where && <span class="resume-where"> · {e.where}</span>}
+              {e.badge && <span class="resume-badge">{e.badge}</span>}
+            </p>
+            <span class="resume-date">{e.date}</span>
+          </div>
+          {e.text && <p>{e.text}</p>}
+          {e.bullets && <ul>{e.bullets.map((b) => <li>{b}</li>)}</ul>}
+          {e.tech && <p class="resume-tech">{e.tech}</p>}
+        </div>
+      ))}
+    </section>
+  ))}
+
+  <div class="resume-cols">
+    <section>
+      <h2>Skills</h2>
+      {resume.skills.map(([k, v]) => <p><strong>{k}:</strong> {v}</p>)}
+    </section>
+    <section>
+      <h2>Languages</h2>
+      {resume.spoken.map((l) => <p>{l}</p>)}
+    </section>
+  </div>
+</article>
