@@ -7,8 +7,10 @@ interface Props {
   description: string;
   path: string;
   jsonLd?: object;
+  /** Error pages: no canonical URL, kept out of search engines. */
+  noindex?: boolean;
 }
-const { title, description, path, jsonLd } = Astro.props;
+const { title, description, path, jsonLd, noindex = false } = Astro.props;
 const canonical = new URL(path, 'https://hugofantin.com').href;
 ---
 <!doctype html>
@@ -20,7 +22,7 @@ const canonical = new URL(path, 'https://hugofantin.com').href;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />

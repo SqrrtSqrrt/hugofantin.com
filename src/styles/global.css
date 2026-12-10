@@ -134,3 +134,6 @@ main p, .prose { max-width: 72ch; }
 
 .site-footer { border-top: 1px solid var(--border); padding-top: 1.5rem; padding-bottom: 2rem; color: var(--muted); font-size: 0.9rem; }
 .grid + p { margin-top: 1rem; }
+
+.not-found { padding: 4rem 0 2rem; }
+.not-found .code { font: 700 1rem/1 var(--mono); color: var(--accent); letter-spacing: 0.2em; margin-bottom: 1rem; }
