@@ -1,6 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readPage } from './helpers.mjs';
+import { existsSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { readPage, distExists } from './helpers.mjs';
 
 const html = () => readPage('/');
 
@@ -32,8 +34,17 @@ test('contact links', () => {
   assert.ok(h.includes('https://github.com/SqrrtSqrrt'));
 });
 
-test('no resume button without a PDF', () => {
-  assert.ok(!html().includes('resume.pdf'));
+test('resume button links to the PDF', () => {
+  assert.ok(existsSync('public/resume.pdf'), 'public/resume.pdf is missing');
+  assert.ok(html().includes('href="/resume.pdf"'));
+  assert.ok(distExists('resume.pdf'));
+});
+
+test('public resume holds no phone number or street address', () => {
+  const text = execFileSync('pdftotext', ['public/resume.pdf', '-'], { encoding: 'utf8' });
+  assert.doesNotMatch(text, /\b04\d{2}\s?\d{3}\s?\d{3}\b/, 'phone number');
+  assert.doesNotMatch(text, /\bStreet\b/i, 'street address');
+  assert.doesNotMatch(text, /gmail/i, 'personal email');
 });
 
 test('certifications preview links to the full page', () => {
