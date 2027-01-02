@@ -22,7 +22,7 @@ jobs:
         run: command -v pdftotext || (sudo apt-get update && sudo apt-get install -y poppler-utils)
       - run: npm ci
       - run: npm run check
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v5
         if: github.ref == 'refs/heads/main'
         with:
           path: dist
